@@ -6,11 +6,11 @@ const Sidebar = ({selectedUser,setSelectedUser}) => {
 
     const {logout,onlineUser} = useContext(AuthContext)
     const {getAllUser,users,selectedUserId,
-    setSelectedUserID} = useContext(ChatContext)
+    setSelectedUserID,onleineUser} = useContext(ChatContext)
 
     useEffect(() => {
       getAllUser()
-      console.log("online users",onlineUser);
+      console.log("online users",onleineUser);
     }, [onlineUser])
     
 
@@ -40,9 +40,7 @@ const Sidebar = ({selectedUser,setSelectedUser}) => {
                 users.map((index,data)=>(
                     <div onClick={()=>{
                         setSelectedUser(index)
-                        console.log("selected user id is",index._id);
-                        setSelectedUserID(index._id)
-                        console.log("userid is ",selectedUserId);
+                        setSelectedUserID(index._id)                        
                         
                     }} key={data} className= {`gap-2 p-2 ${selectedUser?._id === index._id ? 'bg-amber-500' : ''}`}>
                         <div className='flex'>
@@ -50,7 +48,7 @@ const Sidebar = ({selectedUser,setSelectedUser}) => {
                         <div>
                         <p className='text-sm cursor-pointer text-amber-50 pl-3'>{index.fullName}</p>
                         {
-                            onlineUser.includes(index.email) ? <p className='text-sm cursor-pointer text-green-600 pl-3'>Online</p> : <p className='text-sm cursor-pointer text-amber-100 pl-3'>Offline</p>
+                            onleineUser.includes(index._id) ? <p className='text-sm cursor-pointer text-green-600 pl-3'>Online</p> : <p className='text-sm cursor-pointer text-amber-100 pl-3'>Offline</p>
                         }
                         </div>
                         </div>
